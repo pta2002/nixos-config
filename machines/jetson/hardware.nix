@@ -1,13 +1,14 @@
 { pkgs, ... }:
 {
-  hardware.nvidia-container-toolkit.enable = true;
+  # hardware.nvidia-container-toolkit.enable = true;
 
   hardware.nvidia-jetpack = {
-    enable = true;
+    enable = false;
     som = "orin-nano";
     carrierBoard = "devkit";
     super = true;
     configureCuda = false;
+    majorVersion = "7";
   };
 
   boot.supportedFilesystems = [
