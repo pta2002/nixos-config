@@ -2,7 +2,6 @@
 {
   services.home-assistant = {
     enable = true;
-    openFirewall = true;
 
     extraPackages =
       p: with p; [

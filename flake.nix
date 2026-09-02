@@ -36,8 +36,11 @@
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    cuda-legacy.url = "github:nixos-cuda/cuda-legacy";
+    cuda-legacy.inputs.nixpkgs.follows = "nixpkgs";
     jetpack-nixos.url = "github:anduril/jetpack-nixos";
     jetpack-nixos.inputs.nixpkgs.follows = "nixpkgs";
+    jetpack-nixos.inputs.cuda-legacy.follows = "cuda-legacy";
   };
 
   nixConfig = {
