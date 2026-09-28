@@ -12,7 +12,6 @@
 
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
-    agenix.inputs.home-manager.follows = "home";
 
     my-switches.url = "github:pta2002/home-automation";
     my-switches.inputs.nixpkgs.follows = "nixpkgs";
