@@ -1,4 +1,9 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 let
   utils = config.lib.nixvim.utils;
 in
@@ -94,25 +99,26 @@ in
             settings.formatting.command = [ "nixfmt" ];
           };
 
-          rust_analyzer.enable = true;
-          rust_analyzer.installRustc = true;
-          rust_analyzer.installCargo = true;
-          clangd.enable = true;
-          zls.enable = true;
+          # rust_analyzer.enable = true;
+          # rust_analyzer.installRustc = true;
+          # rust_analyzer.installCargo = true;
+          # clangd.enable = true;
+          # zls.enable = true;
           pyright.enable = true;
           gopls.enable = true;
-          elixirls.enable = true;
+          # elixirls.enable = true;
           ts_ls.enable = true;
-          astro.enable = true;
-          gleam.enable = true;
+          # astro.enable = true;
+          # gleam.enable = true;
         };
+
       };
 
       lsp-format = {
         enable = true;
       };
 
-      lspsaga.enable = true;
+      fastaction.enable = true;
 
       none-ls = {
         enable = true;
@@ -127,6 +133,7 @@ in
 
       cmp-nvim-lsp.enable = true;
       cmp_luasnip.enable = true;
+
       cmp = {
         autoEnableSources = true;
         enable = true;
@@ -227,9 +234,6 @@ in
         extensions.fzf-native.enable = true;
       };
 
-      # Broken
-      # conjure.enable = true;
-
       typst-vim.enable = true;
 
       # ts-autotag.enable = true;
@@ -249,6 +253,10 @@ in
       };
 
       parinfer-rust.enable = true;
+
+      tiny-inline-diagnostic = {
+        enable = true;
+      };
     };
 
     colorschemes.kanagawa.enable = true;
@@ -286,6 +294,17 @@ in
       maplocalleader = " ";
     };
 
+    lsp.keymaps = [
+      {
+        key = "<leader>ca";
+        action = "<CMD>lua require('fastaction').code_action()<CR>";
+        mode = [
+          "n"
+          "x"
+        ];
+      }
+    ];
+
     keymaps = [
       {
         key = "<leader>t";
@@ -300,11 +319,6 @@ in
       {
         key = "<leader>fg";
         action = "<CMD>Telescope live_grep<CR>";
-        mode = "n";
-      }
-      {
-        key = "<leader>ca";
-        action = "<CMD>Lspsaga code_action<CR>";
         mode = "n";
       }
       {
@@ -338,8 +352,6 @@ in
     ];
 
     extraConfigLua = ''
-      require("scope").setup()
-
       -- Make LSP shut up
       local notify = vim.notify
       vim.notify = function(msg, ...)
@@ -353,7 +365,6 @@ in
 
     extraPlugins = [
       pkgs.vimPlugins.terminal-nvim
-      pkgs.vimPlugins.scope-nvim
       pkgs.vimPlugins.vim-terraform
       pkgs.vimPlugins.nvim-unception
     ];
@@ -507,4 +518,12 @@ in
       };
     };
   };
+
+  # https://github.com/rebelot/terminal.nvim/issues/9
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "terminal.nvim"
+    ];
+
 }
