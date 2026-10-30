@@ -36,6 +36,12 @@ in
         description = "The hostname of the server with the role ${role}.";
         default = null;
       };
+
+      hosts = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        description = "Hostnames of all machines with the role ${role}.";
+        default = [ ];
+      };
     });
   };
 
@@ -47,6 +53,7 @@ in
         ${role} = {
           enabled = builtins.elem role cfg.roles;
           name = lib.mkIf (builtins.length hostsPerRole.${role} == 1) (builtins.head hostsPerRole.${role});
+          hosts = hostsPerRole.${role};
         };
       }) availableRoles
     );
