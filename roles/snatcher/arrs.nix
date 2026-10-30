@@ -147,7 +147,7 @@ in
       prowlarr.addr = "localhost:9696";
       # No exclusions for bazarr
       bazarr = {
-        addr = "localhost:${toString config.services.bazarr.listenPort}";
+        addr = "localhost:${toString config.services.bazarr.settings.general.port}";
         auth.enable = true;
       };
     };
