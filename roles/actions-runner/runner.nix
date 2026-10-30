@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 let
   storeDeps = pkgs.runCommand "store-deps" { } ''
     mkdir -p $out/bin
@@ -34,7 +39,11 @@ in
   # https://git.clan.lol/clan/clan-infra/src/branch/main/modules/web01/gitea/actions-runner.nix
   virtualisation.podman.enable = true;
 
-  age.secrets.forgejoToken.rekeyFile = ../../secrets/forgejo-token.age;
+  age.secrets = {
+    "forgejo-token-native".rekeyFile =
+      ../../secrets/forgejo/token-native-${config.networking.hostName}.age;
+    "forgejo-token-nix".rekeyFile = ../../secrets/forgejo/token-nix-${config.networking.hostName}.age;
+  };
 
   systemd.services.forgejo-runner-nix-image = {
     wantedBy = [ "multi-user.target" ];
@@ -178,38 +187,22 @@ in
     };
   };
 
-  services.gitea-actions-runner = {
+  services.forgejo-runner = {
     package = pkgs.forgejo-runner;
 
     instances = {
       native = {
         enable = true;
-        name = config.networking.hostName;
-        url = forgejoUrl;
-        tokenFile = config.age.secrets.forgejoToken.path;
-        labels = [ "native:host" ];
-      };
 
-      debian-latest-docker = {
-        enable = true;
-        name = "${config.networking.hostName}-docker";
-        url = forgejoUrl;
-        tokenFile = config.age.secrets.forgejoToken.path;
-        labels = [
-          "debian-latest:docker://node:18-bullseye"
-          "ubuntu-latest:docker://node:18-bullseye"
-        ];
+        settings = {
+          runner.labels = [ "native:host" ];
+          server.connections.default.url = forgejoUrl;
+        };
+        secrets.server.connections.default.token_url = config.age.secrets.forgejo-token-native.path;
       };
 
       nix = {
         enable = true;
-        name = "${config.networking.hostName}-nix-runner";
-        url = forgejoUrl;
-        tokenFile = config.age.secrets.forgejoToken.path;
-        labels = [
-          "nix-${pkgs.stdenv.hostPlatform.system}:docker://forgejo-runner-nix"
-          "nix:docker://forgejo-runner-nix"
-        ];
 
         settings = {
           # Limit memory to 6GB, and CPU to 60%. In the future, this should be based on the specs of the machine.
@@ -225,8 +218,18 @@ in
           ];
 
           # Allow time for things like the Linux kernel
-          runner.timeout = "12h";
+          runner = {
+            timeout = "12h";
+            labels = [
+              "nix-${pkgs.stdenv.hostPlatform.system}:docker://forgejo-runner-nix"
+              "nix:docker://forgejo-runner-nix"
+            ];
+          };
+
+          server.connections.default.url = forgejoUrl;
         };
+
+        secrets.server.connections.default.token_url = config.age.secrets.forgejo-token-nix.path;
       };
     };
   };
