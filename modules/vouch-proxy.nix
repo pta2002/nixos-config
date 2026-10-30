@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.services.vouch-proxy;
+  cfg = config.services.vouch-proxy-mine;
 
   inherit (lib)
     mkEnableOption
@@ -18,7 +18,8 @@ let
   settingsFormat = pkgs.formats.yaml { };
 in
 {
-  options.services.vouch-proxy = {
+  # TODO: There is an upstream module now! Remove this.
+  options.services.vouch-proxy-mine = {
     enable = mkEnableOption "vouch-proxy";
     package = mkPackageOption pkgs "vouch-proxy" { };
 

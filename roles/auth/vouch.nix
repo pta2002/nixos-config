@@ -1,6 +1,7 @@
 { config, ... }:
 {
-  services.vouch-proxy = {
+  # TODO: There's an upstream module now; use it rather than use mine.
+  services.vouch-proxy-mine = {
     enable = true;
     jwtSecretFile = config.age.secrets.vouch-secret.path;
 
@@ -13,7 +14,7 @@
           maxAge = 60 * 24 * 365;
         };
 
-        cookie.maxAge = config.services.vouch-proxy.settings.vouch.jwt.maxAge;
+        cookie.maxAge = config.services.vouch-proxy-mine.settings.vouch.jwt.maxAge;
       };
 
       oauth = {
@@ -54,7 +55,7 @@
 
   services.cloudflared.tunnels."${config.cluster.role.auth.name}-tunnel".ingress = {
     "vouch.pta2002.com".service =
-      "http://localhost:${toString config.services.vouch-proxy.settings.vouch.port}";
+      "http://localhost:${toString config.services.vouch-proxy-mine.settings.vouch.port}";
   };
 
   age.secrets.vouch-secret.rekeyFile = ../../secrets/vouch-proxy.age;
