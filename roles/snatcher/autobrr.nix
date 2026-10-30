@@ -8,15 +8,12 @@ let
   secret = "2zDA8JK7yaLLeMpe9q6YdKgEeweR6ufJ971F1eFhBzqjjt5R";
 in
 {
-  age.secrets.autobrr.rekeyFile = ../../secrets/autobrr.age;
-
   proxy.services.autobrr = "localhost:${toString config.services.autobrr.settings.port}";
 
   common.backups.paths = [ "/var/lib/private/autobrr" ];
 
   services.autobrr = {
     enable = true;
-    secretFile = config.age.secrets.autobrr.path;
     settings = {
       host = "127.0.0.1";
       port = 7474;
@@ -34,7 +31,6 @@ in
   systemd.services.autobrr.after = [ "kanidm.service" ];
 
   systemd.services.autobrr.serviceConfig.ExecStartPre = lib.mkForce null;
-  systemd.services.autobrr.serviceConfig.EnvironmentFile = config.services.autobrr.secretFile;
 
   services.kanidm.provision.systems.oauth2.autobrr = {
     originUrl = "${config.services.autobrr.settings.oidcRedirectUrl}";
