@@ -364,7 +364,6 @@ in
     '';
 
     extraPlugins = [
-      pkgs.vimPlugins.terminal-nvim
       pkgs.vimPlugins.vim-terraform
       pkgs.vimPlugins.nvim-unception
     ];
@@ -518,12 +517,4 @@ in
       };
     };
   };
-
-  # https://github.com/rebelot/terminal.nvim/issues/9
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "terminal.nvim"
-    ];
-
 }
