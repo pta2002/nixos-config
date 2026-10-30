@@ -114,10 +114,6 @@ let
     };
 in
 {
-  imports = [
-    ../modules/vouch-proxy.nix
-  ];
-
   options.proxy = {
     enable = lib.mkEnableOption "Proxy for easily exposing services via Tailscale.";
 
