@@ -5,7 +5,7 @@ let
 in
 {
   services.kanidm = {
-    package = pkgs.kanidmWithSecretProvisioning_1_9;
+    package = pkgs.kanidmWithSecretProvisioning_1_11;
 
     server.enable = true;
     server.settings = {
