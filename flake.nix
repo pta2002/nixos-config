@@ -48,7 +48,7 @@
       "https://nix-community.cachix.org"
       "https://nixos-raspberrypi.cachix.org"
       "https://cache.flox.dev"
-      "https://attic.c.pta2002.com/homelab-main"
+      "https://attic.pta2002.com/homelab-main"
     ];
     trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
